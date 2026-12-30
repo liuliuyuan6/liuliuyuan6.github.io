@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lingyuan Liu — Academic Homepage</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --text: #1f2933;
+    --muted: #5c6b7a;
+    --accent: #2563eb;
+    --accent-soft: #e8f0fe;
+    --border: #e3e8ef;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 48px 20px 80px; }
+
+  /* Header */
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 1px 3px rgba(16,24,40,.04);
+  }
+  .avatar {
+    width: 108px; height: 108px; border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #60a5fa);
+    color: #fff; font-size: 36px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; letter-spacing: 1px;
+  }
+  .identity h1 { font-size: 28px; letter-spacing: -.3px; }
+  .identity .role { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .contact { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+  .contact a { color: var(--accent); text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+  .contact span { color: var(--muted); }
+
+  /* Sections */
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-top: 22px;
+    box-shadow: 0 1px 3px rgba(16,24,40,.04);
+  }
+  section h2 {
+    font-size: 19px; margin-bottom: 16px; padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-soft);
+    display: flex; align-items: center; gap: 8px;
+  }
+  section h2::before {
+    content: ""; width: 4px; height: 18px; background: var(--accent);
+    border-radius: 2px; display: inline-block;
+  }
+  p { color: var(--text); font-size: 15px; }
+  .muted { color: var(--muted); }
+
+  /* Tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag {
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 13px; padding: 4px 12px; border-radius: 999px; font-weight: 500;
+  }
+
+  /* Education */
+  .edu-item { padding: 12px 0; border-bottom: 1px dashed var(--border); }
+  .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .edu-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .edu-title { font-weight: 600; font-size: 15px; }
+  .edu-date { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .edu-sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+  /* Publications */
+  .pub-group-title {
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    text-transform: uppercase; letter-spacing: .5px;
+    margin: 18px 0 8px;
+  }
+  .pub-group-title:first-of-type { margin-top: 4px; }
+  ol.pubs { list-style: none; counter-reset: pub; }
+  ol.pubs li {
+    position: relative; padding: 9px 0 9px 34px;
+    font-size: 14.5px; border-bottom: 1px solid #f0f3f7;
+  }
+  ol.pubs li:last-child { border-bottom: none; }
+  ol.pubs li::before {
+    counter-increment: pub; content: counter(pub);
+    position: absolute; left: 0; top: 10px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .venue { font-weight: 600; color: var(--accent); }
+  .authors { color: var(--muted); }
+
+  /* Service & Skills */
+  .service-line { font-size: 14.5px; }
+  .skill-row { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 14.5px; flex-wrap: wrap; }
+  .skill-row:last-child { border-bottom: none; }
+  .skill-label { font-weight: 600; min-width: 190px; color: var(--text); }
+  .skill-value { color: var(--muted); flex: 1; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+
+  @media (max-width: 640px) {
+    header { padding: 26px 20px; gap: 18px; }
+    section { padding: 22px 20px; }
+    .avatar { width: 84px; height: 84px; font-size: 28px; }
+    .identity h1 { font-size: 23px; }
+    .skill-label { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div class="avatar">LL</div>
+    <div class="identity">
+      <h1>Lingyuan Liu</h1>
+      <div class="role">Ph.D. in Systems Engineering (Applied Mathematics) · City University of Hong Kong</div>
+      <div class="contact">
+        <span>📍 Hong Kong, China</span>
+        <span>📞 (86) 18884826670</span>
+        <a href="mailto:ly.liu@my.cityu.edu.hk">✉ ly.liu@my.cityu.edu.hk</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Summary -->
+  <section>
+    <h2>About Me</h2>
+    <p>
+      I am a researcher specializing in <strong>Large Language Model (LLM) post-training</strong>,
+      <strong>knowledge distillation</strong>, and <strong>Retrieval-Augmented Generation (RAG)</strong>.
+      I have published 8 first-author or corresponding-author papers at premier AI venues
+      (NeurIPS, ICLR, ACL, EMNLP, AAAI). My work combines rigorous mathematical training in
+      game theory, robust optimization, and differentiable path-following (homotopy) methods
+      with applied data mining experience to develop theoretically grounded, stable, and
+      scalable machine learning algorithms.
+    </p>
+    <div class="tags">
+      <span class="tag">LLM Post-Training</span>
+      <span class="tag">Knowledge Distillation</span>
+      <span class="tag">RAG</span>
+      <span class="tag">Game Theory</span>
+      <span class="tag">Robust Optimization</span>
+      <span class="tag">Homotopy Methods</span>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section>
+    <h2>Education</h2>
+    <div class="edu-item">
+      <div class="edu-head">
+        <span class="edu-title">Ph.D. in Systems Engineering (Applied Mathematics)</span>
+        <span class="edu-date">Sep 2019 – Feb 2024</span>
+      </div>
+      <div class="edu-sub">City University of Hong Kong</div>
+      <div class="edu-sub">Thesis: Differentiable Path-Following Methods to Compute Refinements of Nash Equilibrium in Robust Normal-Form Games</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-head">
+        <span class="edu-title">M.Sc. in Management Science &amp; Engineering</span>
+        <span class="edu-date">Sep 2014 – Jul 2017</span>
+      </div>
+      <div class="edu-sub">Sichuan University</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-head">
+        <span class="edu-title">B.Sc. in Management Science</span>
+        <span class="edu-date">Sep 2010 – Jul 2014</span>
+      </div>
+      <div class="edu-sub">Sichuan University · Rank: 1/34</div>
+      <div class="edu-sub">Probability &amp; Statistics (97), Modeling &amp; Optimization (97), Game Theory (95), Data Structures (95), Calculus (93)</div>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section>
+    <h2>Selected Publications</h2>
+
+    <div class="pub-group-title">LLM Post-Training &amp; Knowledge Distillation</div>
+    <ol class="pubs">
+      <li><span class="authors">Liu, L. and Zhang, M.</span> (2027). The Path Matters: Retention-Budget Continuation for Low-Rank LLM Post-Training. <span class="venue">ICLR 2027</span>.</li>
+      <li><span class="authors">Liu, L. and Zhang, M.</span> (2027). VISTA: Efficient Multi-Teacher On-Policy Distillation for Large Language Models via Routing-Preserving Importance Sampling. <span class="venue">AAAI 2027</span>.</li>
+      <li><span class="authors">Zhang, M. and Liu, L.</span> (2026). HALO: Homotopy-Augmented Layer Optimization for Stable LLM Post-training. <span class="venue">NeurIPS 2026</span>.</li>
+      <li><span class="authors">Zhang, M. and Liu, L.</span> (2026). Learning from Evolving Training Dynamics: An Entropy-Maximizing Data Curation Strategy for LLM Supervised Post-Training. <span class="venue">ACL 2026</span>.</li>
+      <li><span class="authors">Zhang, M. and Liu, L.</span> (2026). Calibrated Progressive Distillation: Co-Designing Curriculum and Target Mixing for Knowledge Distillation of LLMs. <span class="venue">ACL 2026</span>.</li>
+      <li><span class="authors">Zhang, M. and Liu, L.</span> (2025). Staged Knowledge Distillation Through Least-to-Most Prompting. <span class="venue">EMNLP 2025</span>.</li>
+    </ol>
+
+    <div class="pub-group-title">Retrieval-Augmented Generation &amp; Information Retrieval</div>
+    <ol class="pubs" start="7">
+      <li><span class="authors">Liu, L. and Zhang, M.</span> (2025). Exp4Fuse: A Rank Fusion Framework for Enhanced Sparse Retrieval using LLM-based Query Expansion. <span class="venue">ACL 2025 (Findings)</span>.</li>
+      <li><span class="authors">Liu, L. and Zhang, M.</span> (2025). GOLFer: Smaller LM-Generated Documents Hallucination Filter &amp; Combiner for Query Expansion in Information Retrieval. <span class="venue">ACL 2025 (Findings)</span>.</li>
+    </ol>
+
+    <div class="pub-group-title">Game Theory &amp; Optimization</div>
+    <ol class="pubs" start="9">
+      <li><span class="authors">Liu, L., Chen, Y. and Dang, C.</span> (2023). A Differentiable Path-Following Method to Compute Nash Equilibria in Robust Normal-Form Games. <span class="venue">Optimization</span>, 1–40.</li>
+    </ol>
+  </section>
+
+  <!-- Service -->
+  <section>
+    <h2>Professional Service</h2>
+    <p class="service-line">
+      <strong>Reviewer:</strong> ICLR 2027, NeurIPS 2026, ICML 2026, ARR 2026, AAAI 2026 &amp; 2027, IJCAI 2026
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section>
+    <h2>Core Competencies</h2>
+    <div class="skill-row">
+      <div class="skill-label">AI &amp; Machine Learning</div>
+      <div class="skill-value">LLM Post-Training (SFT), Knowledge Distillation (On-Policy, Multi-Teacher, Curriculum), Data Curation, RAG, Query Expansion, Information Retrieval</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-label">Mathematics &amp; Quantitative Modeling</div>
+      <div class="skill-value">Game Theory, Nash Equilibrium Computation, Homotopy / Path-Following Methods, Robust Optimization, Probability &amp; Statistics</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-label">Data Mining &amp; Tools</div>
+      <div class="skill-value">Predictive Modeling, Forecasting, Text Mining, Python, PyTorch, Hugging Face, SQL, C</div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Lingyuan Liu · Hosted on GitHub Pages
+  </footer>
+
+</div>
+</body>
+</html>
